@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Live Weather Dashboard powered by Open-Meteo Geocoding and Forecast APIs with 5-day forecast and LocalStorage support."
+  />
+  <title>SkyPulse — Live Weather Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-left" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-right" aria-hidden="true"></div>
+
+  <div class="dashboard-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="dashboard-header">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">☁️</div>
+        <div>
+          <p class="eyebrow">InternCircle Project 4</p>
+          <h1 class="app-title">SkyPulse <span class="gradient-text">Weather Dashboard</span></h1>
+        </div>
+      </div>
+      <p class="header-subtitle">
+        Search any city worldwide for live conditions and a 5-day forecast powered by Open-Meteo.
+      </p>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- ==================== CITY SEARCH CARD ==================== -->
+      <section class="glass-card search-card" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="visually-hidden">Search city weather</h2>
+
+        <form class="search-form" id="search-form" novalidate>
+          <label for="city-input" class="visually-hidden">City name</label>
+          <div class="search-row">
+            <input
+              type="text"
+              id="city-input"
+              name="city"
+              class="city-input"
+              placeholder="Enter a city name (e.g., Coimbatore, Chennai, London)..."
+              maxlength="100"
+              autocomplete="off"
+              aria-describedby="status-message"
+            />
+            <button type="submit" class="btn btn-primary" id="search-btn">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span id="search-btn-label">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Loading & Error / Validation Feedback -->
+        <div class="status-area">
+          <div class="loading-indicator" id="loading-indicator" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Fetching live weather data...</span>
+          </div>
+
+          <p class="status-message" id="status-message" role="alert" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <!-- ==================== WELCOME / EMPTY PROMPT ==================== -->
+      <section class="glass-card welcome-card" id="welcome-state" aria-label="Getting started">
+        <div class="welcome-icon" aria-hidden="true">🌤️</div>
+        <h2 class="welcome-title">Check Live Weather Anywhere</h2>
+        <p class="welcome-text">
+          Enter a city name above to view current temperature, weather condition, local time, and the upcoming 5-day forecast.
+        </p>
+      </section>
+
+      <!-- ==================== WEATHER RESULTS ==================== -->
+      <div class="weather-results" id="weather-results" hidden>
+        <!-- Current Weather Card -->
+        <section class="glass-card current-card" aria-labelledby="current-city">
+          <div class="current-main">
+            <div class="location-block">
+              <span class="section-label">Current Weather</span>
+              <h2 class="current-city" id="current-city">—</h2>
+              <p class="current-datetime" id="current-datetime">—</p>
+              <p class="current-condition" id="current-condition">—</p>
+            </div>
+
+            <div class="temp-block">
+              <span class="current-icon" id="current-icon" aria-hidden="true">☀️</span>
+              <span class="current-temp" id="current-temp">--°C</span>
+            </div>
+          </div>
+
+          <div class="metrics-strip" aria-label="Additional weather details">
+            <div class="metric-box">
+              <span class="metric-label">Feels Like</span>
+              <strong class="metric-value" id="feels-like">--°C</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Humidity</span>
+              <strong class="metric-value" id="humidity">--%</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Wind Speed</span>
+              <strong class="metric-value" id="wind-speed">-- km/h</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Five-Day Forecast Section -->
+        <section class="forecast-section" aria-labelledby="forecast-heading">
+          <div class="forecast-header">
+            <h2 class="forecast-title" id="forecast-heading">5-Day Forecast</h2>
+            <p class="forecast-subtitle">Daily high and low temperatures in Celsius</p>
+          </div>
+
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="dashboard-footer">
+      <p>Weather data provided by Open-Meteo APIs. Your last searched city is saved in LocalStorage.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
